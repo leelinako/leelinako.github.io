@@ -240,7 +240,7 @@ textarea{min-height:88px;resize:vertical}
 </div>
 
 <h2 id="zapis">Записаться</h2>
-<p style="margin-top:0">Заполните пару строк, скопируйте сообщение и отправьте мне в Telegram <a href="https://t.me/lee_linako">@lee_linako</a>. Я отвечу и предложу время для первого занятия.</p>
+<p style="margin-top:0">Заполните пару строк, скопируйте сообщение и отправьте мне в Telegram <a href="https://t.me/lee_linako">@lee_linako</a>. Я отвечу и предложу время для пробного занятия.</p>
 <div class="card">
 <form class="form" id="f" novalidate>
 <div><label for="f-name">Как к вам обращаться</label><input id="f-name" autocomplete="name"></div>
@@ -300,7 +300,7 @@ const calc=()=>{
 ['c-dir','c-len','c-pack'].forEach(id=>$(id).addEventListener('change',calc));
 const msg=()=>{
   const v=id=>$(id).value.trim();
-  let s=`Здравствуйте, Алина! Хочу записаться на занятия корейским.\n`;
+  let s=`Здравствуйте, Алина! Хочу записаться на пробное занятие по корейскому.\n`;
   if(v('f-name'))s+=`Меня зовут ${v('f-name')}.\n`;
   s+=`Направление: ${v('f-dir')}\nМой уровень: ${v('f-lvl')}\nДлительность: ${v('f-len')}`;
   if(v('f-time'))s+=`\nУдобное время: ${v('f-time')}`;
