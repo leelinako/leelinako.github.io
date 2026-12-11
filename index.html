@@ -42,6 +42,13 @@ a{color:var(--accent)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .price-from{font-weight:700;color:var(--honey);font-size:15px;margin-top:8px;white-space:nowrap}
 .pack-note{font-size:14px;color:var(--soft);margin-top:2px}
+/* how lessons go */
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;background:var(--hl);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.how-item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start}
+.how-kr{width:64px;height:64px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-weight:700;font-size:19px;color:var(--accent);box-shadow:0 3px 10px rgba(0,0,0,.07)}
+.how-item h3{margin:4px 0 4px}
+.how-item p{margin:0}
+@media(max-width:600px){.how{grid-template-columns:minmax(0,1fr)}}
 /* lesson gallery */
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
 .gal figure{margin:0}
@@ -85,7 +92,7 @@ ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
 .chip{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--soft);background:var(--paper);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--soft);color:#fff}
 .chip:focus-visible,.btn:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--margin);outline-offset:2px}
-.answer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;background:var(--hl);border-radius:10px;padding:14px 16px}
+.answer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--hl);border-radius:10px;padding:14px 16px}
 .answer .big{font-family:'Noto Serif KR','Noto Serif',serif;font-size:clamp(28px,4vw,38px);color:var(--honey);line-height:1;white-space:nowrap}
 .answer .big small{font-size:15px;font-family:'Noto Sans',sans-serif;color:var(--soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--ink);color:#fff;text-decoration:none;cursor:pointer}
@@ -95,6 +102,7 @@ table{width:100%;border-collapse:collapse;background:var(--paper);font-size:15px
 th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--rule)}
 th{font-size:14px;font-weight:700;color:var(--soft)}
 td.n,th.n{text-align:right;white-space:nowrap}
+td.n .pack-note{white-space:normal}
 .calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 10px}
 label{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-bottom:4px}
 select,textarea,input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1.5px solid var(--soft);border-radius:8px;background:var(--field);color:var(--ink)}
@@ -136,24 +144,24 @@ textarea{min-height:88px;resize:vertical}
 <div class="chips" id="goals" role="group" aria-label="Цель"></div>
 <div class="answer" aria-live="polite">
 <div><h3 id="ans-title"></h3><div id="ans-text"></div></div>
-<div><div class="big" id="ans-price"></div><a class="btn" href="#zapis" id="ans-go" style="margin-top:10px;width:100%">Записаться</a></div>
+<div><a class="btn" href="#zapis" id="ans-go" style="width:100%">Записаться на пробное</a></div>
 </div>
 </section>
 
 <h2 id="napravleniya">Направления</h2>
 <div class="grid2">
-<div class="card"><h3>Корейский с нуля до 4 급</h3>Алфавит, произношение, грамматика и лексика по уровням. С самого начала говорим, а не только читаем и пишем.<div class="price-from">от 2 500 ₽ за 60 минут</div><div class="pack-note">в пакете из 8 — 2 250 ₽ за урок</div></div>
-<div class="card"><h3>Подготовка к TOPIK I</h3>Разбираем типы заданий 듣기 и 읽기, учим слова, которые встречаются на экзамене, решаем реальные тесты.<div class="price-from">от 2 500 ₽ за 60 минут</div><div class="pack-note">в пакете из 8 — 2 250 ₽ за урок</div></div>
-<div class="card"><h3>Подготовка к TOPIK II</h3>Уровни 3–6 급: стратегия по каждому типу заданий, 쓰기 51–54 и лайфхаки, которые помогли мне сдать на 6 급.<div class="price-from">от 3 000 ₽ за 60 минут</div><div class="pack-note">в пакете из 8 — 2 700 ₽ за урок</div></div>
-<div class="card"><h3>Корейский для жизни и учёбы в Корее</h3>Банк, больница, общежитие, университет, подработка, общение с одногруппниками и преподавателями. То, что пригодится в первые месяцы после переезда.<div class="price-from">от 2 500 ₽ за 60 минут</div><div class="pack-note">в пакете из 8 — 2 250 ₽ за урок</div></div>
+<div class="card"><h3>Корейский с нуля до 4 급</h3>Алфавит, произношение, грамматика и лексика по уровням. С самого начала говорим, а не только читаем и пишем.</div>
+<div class="card"><h3>Подготовка к TOPIK I</h3>Разбираем типы заданий 듣기 и 읽기, учим слова, которые встречаются на экзамене, решаем реальные тесты.</div>
+<div class="card"><h3>Подготовка к TOPIK II</h3>Уровни 3–6 급: стратегия по каждому типу заданий, 쓰기 51–54 и лайфхаки, которые помогли мне сдать на 6 급.</div>
+<div class="card"><h3>Корейский для жизни и учёбы в Корее</h3>Банк, больница, общежитие, университет, подработка, общение с одногруппниками и преподавателями. То, что пригодится в первые месяцы после переезда.</div>
 </div>
 
 <h2 id="podhod">Как проходят занятия</h2>
-<div class="grid2">
-<div class="card"><h3>Живой корейский</h3>Учебник даёт основу, а я показываю, как то же самое скажут корейцы в жизни: разговорные формы, сокращения, слова, которых нет в словаре для начинающих.</div>
-<div class="card"><h3>Говорим с первого урока</h3>Главная цель — чтобы вы перестали бояться говорить. Много разговорной практики, работаем над произношением и естественностью речи.</div>
-<div class="card"><h3>TOPIK без паники</h3>Сама сдавала TOPIK и получила 6 급. Делюсь стратегиями и лайфхаками, которые сработали у меня, и разбираю реальные варианты экзамена.</div>
-<div class="card"><h3>Индивидуально</h3>Программа под вашу цель и темп: к поступлению, к переезду, к экзамену или просто для себя.</div>
+<div class="how">
+<div class="how-item"><div class="how-kr" aria-hidden="true">진짜</div><div><h3>Живой корейский</h3><p>Учебник даёт основу, а я показываю, как то же самое скажут корейцы в жизни: разговорные формы, сокращения, слова, которых нет в словаре для начинающих.</p></div></div>
+<div class="how-item"><div class="how-kr" aria-hidden="true">대화</div><div><h3>Говорим с первого урока</h3><p>Главная цель — чтобы вы перестали бояться говорить. Много разговорной практики, работаем над произношением и естественностью речи.</p></div></div>
+<div class="how-item"><div class="how-kr" aria-hidden="true">시험</div><div><h3>TOPIK без паники</h3><p>Сама сдавала TOPIK и получила 6 급. Делюсь стратегиями и лайфхаками, которые сработали у меня, и разбираю реальные варианты экзамена.</p></div></div>
+<div class="how-item"><div class="how-kr" aria-hidden="true">맞춤</div><div><h3>Индивидуально</h3><p>Программа под вашу цель и темп: к поступлению, к переезду, к экзамену или просто для себя.</p></div></div>
 </div>
 
 <h3 style="margin-top:32px">Так выглядят мои уроки</h3>
@@ -162,7 +170,8 @@ textarea{min-height:88px;resize:vertical}
 <figure class="wide"><button type="button" aria-label="Увеличить: слова с картинками"><img src="img/lesson-vocab.jpg" width="1200" height="514" loading="lazy" alt="Новые слова по теме «Жильё» с иллюстрациями: 방이 넓다, 월세가 싸다, 시설이 좋다, 교통이 편리하다"></button><figcaption>Новые слова с картинками и озвучкой: нажимаете на слово и слушаете произношение</figcaption></figure>
 <figure><button type="button" aria-label="Увеличить: карточки слов"><img src="img/lesson-words.jpg" width="1200" height="702" loading="lazy" alt="Карточка со словом 다양하다 и заметки преподавателя с переводом слов"></button><figcaption>Карточки слов с озвучкой: повторяем те слова, в которых были ошибки</figcaption></figure>
 <figure><button type="button" aria-label="Увеличить: грамматика"><img src="img/lesson-grammar-ill.jpg" width="1200" height="894" loading="lazy" alt="Разбор грамматики -게 되다 с примерами и предложением ученицы"></button><figcaption>Грамматика: разбор, примеры с озвучкой и иллюстрациями, а потом своё предложение</figcaption></figure>
-<figure class="tall"><button type="button" aria-label="Увеличить: история в картинках"><img src="img/lesson-comic.jpg" width="1200" height="1382" loading="lazy" alt="Задание-комикс «지은이와 민수 이야기»: 10 картинок с пропусками для слов про отношения"></button><figcaption>Придумываю свои задания под интересы и потребности учеников</figcaption></figure>
+<figure><button type="button" aria-label="Увеличить: история в картинках"><img src="img/lesson-comic.jpg" width="1200" height="1382" loading="lazy" alt="Задание-комикс «지은이와 민수 이야기»: 10 картинок с пропусками для слов про отношения"></button><figcaption>Придумываю для вас интересные (иногда драматичные) задания</figcaption></figure>
+<figure><button type="button" aria-label="Увеличить: знакомство через айдолов"><img src="img/lesson-intro.jpg" width="1200" height="920" loading="lazy" alt="Задание «자기소개 해 볼까요?»: фото ATEEZ и список участников с родными городами, заметки преподавателя зелёным"></button><figcaption>Не забуду про вашу любимую корейскую группу (или другие интересы)</figcaption></figure>
 <figure><button type="button" aria-label="Увеличить: задание TOPIK"><img src="img/lesson-topik.jpg" width="1200" height="702" loading="lazy" alt="Задание TOPIK с аудио, скриптом и подсвеченными ответами"></button><figcaption>Реальные задания TOPIK: аудио, скрипт и разбор каждого варианта</figcaption></figure>
 <figure><button type="button" aria-label="Увеличить: домашнее задание"><img src="img/lesson-homework.jpg" width="1200" height="702" loading="lazy" alt="Домашнее задание на странице урока"></button><figcaption>Домашка прямо на странице: ответы сохраняются, можно делать по частям и прислать мне одной кнопкой</figcaption></figure>
 </div>
@@ -223,18 +232,18 @@ textarea{min-height:88px;resize:vertical}
 <table>
 <thead><tr><th>Формат</th><th class="n">60 мин</th><th class="n">90 мин</th></tr></thead>
 <tbody>
-<tr><td>Общий курс (с нуля до 3 급), TOPIK I, корейский для жизни в Корее</td><td class="n">2 500 ₽</td><td class="n">3 500 ₽</td></tr>
-<tr><td>TOPIK II (3–6 급)</td><td class="n">3 000 ₽</td><td class="n">4 200 ₽</td></tr>
+<tr><td>Общий курс (с нуля до 3 급), TOPIK I, корейский для жизни в Корее</td><td class="n">2 500 ₽<div class="pack-note">2 300 ₽ в пакете из 8</div></td><td class="n">3 500 ₽<div class="pack-note">3 200 ₽ в пакете из 8</div></td></tr>
+<tr><td>TOPIK II (3–6 급)</td><td class="n">3 000 ₽<div class="pack-note">2 750 ₽ в пакете из 8</div></td><td class="n">4 200 ₽<div class="pack-note">3 850 ₽ в пакете из 8</div></td></tr>
 </tbody>
 </table>
-<p><b>Пакеты (оплата вперёд):</b> 4 занятия — без скидки, 8 занятий — скидка 10%.</p>
+<p><b>Пакеты (оплата вперёд):</b> 4 занятия — по цене разовых, 8 занятий — по цене пакета. Например, 8 занятий общего курса по 60 минут — 18 400 ₽ вместо 20 000 ₽.</p>
 
 <div class="card">
 <h3>Посчитать стоимость</h3>
 <div class="calc">
 <div><label for="c-dir">Направление</label><select id="c-dir"><option value="g">Общий курс, TOPIK I, жизнь в Корее</option><option value="t">TOPIK II</option></select></div>
 <div><label for="c-len">Длительность</label><select id="c-len"><option value="60">60 минут</option><option value="90">90 минут</option></select></div>
-<div><label for="c-pack">Сколько занятий</label><select id="c-pack"><option value="1">1 занятие</option><option value="4">Пакет 4 занятия</option><option value="8">Пакет 8 занятий (−10%)</option></select></div>
+<div><label for="c-pack">Сколько занятий</label><select id="c-pack"><option value="1">1 занятие</option><option value="4">Пакет 4 занятия</option><option value="8">Пакет 8 занятий (выгоднее)</option></select></div>
 </div>
 <div class="total" aria-live="polite"><div class="big" id="c-total"></div><span id="c-per"></span></div>
 </div>
@@ -271,6 +280,7 @@ textarea{min-height:88px;resize:vertical}
 <script>
 {
 const P={g:{60:2500,90:3500},t:{60:3000,90:4200}};
+const PK={g:{60:2300,90:3200},t:{60:2750,90:3850}};
 const fmt=n=>n.toLocaleString('ru-RU').replace(/ |,/g,' ')+' ₽';
 const DIRS=['Корейский с нуля до 4 급','Подготовка к TOPIK I','Подготовка к TOPIK II','Корейский для жизни и учёбы в Корее','Разговорная практика'];
 const G=[
@@ -287,13 +297,12 @@ const pick=i=>{
   const g=G[i];
   document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
   $('ans-title').textContent=g.t;$('ans-text').textContent=g.x;
-  $('ans-price').innerHTML=`от ${fmt(P[g.p][60])} <small>/ 60 мин</small><div class="pack-note">в пакете из 8 — ${fmt(Math.round(P[g.p][60]*.9))} за урок</div>`;
   $('f-dir').selectedIndex=g.d;$('f-lvl').selectedIndex=g.lv;
   $('c-dir').value=g.p;calc();msg();
 };
 $('goals').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pick(+b.dataset.i)});
 const calc=()=>{
-  const per=P[$('c-dir').value][$('c-len').value],n=+$('c-pack').value,disc=n==8?.9:1,total=Math.round(per*n*disc);
+  const d=$('c-dir').value,l=$('c-len').value,per=P[d][l],n=+$('c-pack').value,total=(n==8?PK[d][l]:per)*n;
   $('c-total').textContent=fmt(total);
   $('c-per').textContent=n==1?'за одно занятие':`за ${n} занятий · ${fmt(Math.round(total/n))} за урок${n==8?' · экономия '+fmt(per*n-total):''}`;
 };
