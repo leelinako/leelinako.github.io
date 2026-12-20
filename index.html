@@ -103,7 +103,7 @@ th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid va
 th{font-size:14px;font-weight:700;color:var(--soft)}
 td.n,th.n{text-align:right;white-space:nowrap}
 td.n .pack-note{white-space:normal}
-.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 10px}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 10px}
 label{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-bottom:4px}
 select,textarea,input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1.5px solid var(--soft);border-radius:8px;background:var(--field);color:var(--ink)}
 textarea{min-height:88px;resize:vertical}
@@ -168,11 +168,11 @@ textarea{min-height:88px;resize:vertical}
 <p style="margin:4px 0 0;max-width:70ch">Каждый урок — это отдельная интерактивная страница, которую я готовлю под вас: слова, грамматика с озвучкой, задания и домашка. После урока она остаётся у вас. Красным — мои заметки, которые я делаю прямо во время занятия.</p>
 <div class="gal" id="gal">
 <figure class="wide"><button type="button" aria-label="Увеличить: слова с картинками"><img src="img/lesson-vocab.jpg" width="1200" height="514" loading="lazy" alt="Новые слова по теме «Жильё» с иллюстрациями: 방이 넓다, 월세가 싸다, 시설이 좋다, 교통이 편리하다"></button><figcaption>Новые слова с картинками и озвучкой: нажимаете на слово и слушаете произношение</figcaption></figure>
-<figure><button type="button" aria-label="Увеличить: карточки слов"><img src="img/lesson-words.jpg" width="1200" height="702" loading="lazy" alt="Карточка со словом 다양하다 и заметки преподавателя с переводом слов"></button><figcaption>Карточки слов с озвучкой: повторяем те слова, в которых были ошибки</figcaption></figure>
-<figure><button type="button" aria-label="Увеличить: грамматика"><img src="img/lesson-grammar-ill.jpg" width="1200" height="894" loading="lazy" alt="Разбор грамматики -게 되다 с примерами и предложением ученицы"></button><figcaption>Грамматика: разбор, примеры с озвучкой и иллюстрациями, а потом своё предложение</figcaption></figure>
-<figure><button type="button" aria-label="Увеличить: история в картинках"><img src="img/lesson-comic.jpg" width="1200" height="1382" loading="lazy" alt="Задание-комикс «지은이와 민수 이야기»: 10 картинок с пропусками для слов про отношения"></button><figcaption>Придумываю для вас интересные (иногда драматичные) задания</figcaption></figure>
+<figure><button type="button" aria-label="Увеличить: грамматика"><img src="img/lesson-grammar.jpg" width="1550" height="1030" loading="lazy" alt="Разбор грамматики N밖에 + отрицание: схема, примеры с озвучкой, сравнение с 만 и на что обратить внимание"></button><figcaption>Подробные и доходчивые объяснения грамматики с кучей примеров и объяснением нюансов</figcaption></figure>
+<figure><button type="button" aria-label="Увеличить: задание «Две квартиры»"><img src="img/lesson-apartments.jpg" width="880" height="941" loading="lazy" alt="Интерактивное задание «Две квартиры: в Корее и в России»: двери в 한국 집 и 러시아 집, слова для описания и вопросы"></button><figcaption>Много интерактивных и интересных заданий (например, сравнить корейскую и русскую однушку)</figcaption></figure>
+<figure><button type="button" aria-label="Увеличить: история в картинках"><img src="img/lesson-comic.jpg" width="1200" height="1382" loading="lazy" alt="Задание-комикс «지은이와 민수 이야기»: 10 картинок с пропусками для слов про отношения"></button><figcaption>Иллюстрации и захватывающие сюжеты в заданиях (почти как в дорамах)</figcaption></figure>
 <figure><button type="button" aria-label="Увеличить: знакомство через айдолов"><img src="img/lesson-intro.jpg" width="1200" height="920" loading="lazy" alt="Задание «자기소개 해 볼까요?»: фото ATEEZ и список участников с родными городами, заметки преподавателя зелёным"></button><figcaption>Не забуду про вашу любимую корейскую группу (или другие интересы)</figcaption></figure>
-<figure><button type="button" aria-label="Увеличить: задание TOPIK"><img src="img/lesson-topik.jpg" width="1200" height="702" loading="lazy" alt="Задание TOPIK с аудио, скриптом и подсвеченными ответами"></button><figcaption>Реальные задания TOPIK: аудио, скрипт и разбор каждого варианта</figcaption></figure>
+<figure><button type="button" aria-label="Увеличить: задание TOPIK"><img src="img/lesson-topik.jpg" width="1200" height="702" loading="lazy" alt="Задание TOPIK с аудио, скриптом и подсвеченными ответами"></button><figcaption>Реальные задания TOPIK: задания, аудио, скрипты и правильные ответы уже в самом уроке</figcaption></figure>
 <figure><button type="button" aria-label="Увеличить: домашнее задание"><img src="img/lesson-homework.jpg" width="1200" height="702" loading="lazy" alt="Домашнее задание на странице урока"></button><figcaption>Домашка прямо на странице: ответы сохраняются, можно делать по частям и прислать мне одной кнопкой</figcaption></figure>
 </div>
 <dialog id="zoom" aria-label="Скриншот урока"><form method="dialog"><button class="btn">Закрыть ✕</button></form><img id="zoom-img" alt=""></dialog>
@@ -230,18 +230,16 @@ textarea{min-height:88px;resize:vertical}
 
 <h2 id="ceny">Цены</h2>
 <table>
-<thead><tr><th>Формат</th><th class="n">60 мин</th><th class="n">90 мин</th></tr></thead>
+<thead><tr><th>60 мин</th><th>90 мин</th></tr></thead>
 <tbody>
-<tr><td>Общий курс (с нуля до 3 급), TOPIK I, корейский для жизни в Корее</td><td class="n">2 500 ₽<div class="pack-note">2 300 ₽ в пакете из 8</div></td><td class="n">3 500 ₽<div class="pack-note">3 200 ₽ в пакете из 8</div></td></tr>
-<tr><td>TOPIK II (3–6 급)</td><td class="n">3 000 ₽<div class="pack-note">2 750 ₽ в пакете из 8</div></td><td class="n">4 200 ₽<div class="pack-note">3 850 ₽ в пакете из 8</div></td></tr>
+<tr><td>2 500 ₽<div class="pack-note">2 300 ₽ в пакете из 8</div></td><td>3 500 ₽<div class="pack-note">3 200 ₽ в пакете из 8</div></td></tr>
 </tbody>
 </table>
-<p><b>Пакеты (оплата вперёд):</b> 4 занятия — по цене разовых, 8 занятий — по цене пакета. Например, 8 занятий общего курса по 60 минут — 18 400 ₽ вместо 20 000 ₽.</p>
+<p><b>Пакеты (оплата вперёд):</b> 4 занятия — по цене разовых, 8 занятий — по цене пакета. Например, 8 занятий по 60 минут — 18 400 ₽ вместо 20 000 ₽.</p>
 
 <div class="card">
 <h3>Посчитать стоимость</h3>
 <div class="calc">
-<div><label for="c-dir">Направление</label><select id="c-dir"><option value="g">Общий курс, TOPIK I, жизнь в Корее</option><option value="t">TOPIK II</option></select></div>
 <div><label for="c-len">Длительность</label><select id="c-len"><option value="60">60 минут</option><option value="90">90 минут</option></select></div>
 <div><label for="c-pack">Сколько занятий</label><select id="c-pack"><option value="1">1 занятие</option><option value="4">Пакет 4 занятия</option><option value="8">Пакет 8 занятий (выгоднее)</option></select></div>
 </div>
@@ -279,8 +277,8 @@ textarea{min-height:88px;resize:vertical}
 
 <script>
 {
-const P={g:{60:2500,90:3500},t:{60:3000,90:4200}};
-const PK={g:{60:2300,90:3200},t:{60:2750,90:3850}};
+const P={60:2500,90:3500};
+const PK={60:2300,90:3200};
 const fmt=n=>n.toLocaleString('ru-RU').replace(/ |,/g,' ')+' ₽';
 const DIRS=['Корейский с нуля до 4 급','Подготовка к TOPIK I','Подготовка к TOPIK II','Корейский для жизни и учёбы в Корее','Разговорная практика'];
 const G=[
@@ -298,15 +296,15 @@ const pick=i=>{
   document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
   $('ans-title').textContent=g.t;$('ans-text').textContent=g.x;
   $('f-dir').selectedIndex=g.d;$('f-lvl').selectedIndex=g.lv;
-  $('c-dir').value=g.p;calc();msg();
+  msg();
 };
 $('goals').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pick(+b.dataset.i)});
 const calc=()=>{
-  const d=$('c-dir').value,l=$('c-len').value,per=P[d][l],n=+$('c-pack').value,total=(n==8?PK[d][l]:per)*n;
+  const l=$('c-len').value,per=P[l],n=+$('c-pack').value,total=(n==8?PK[l]:per)*n;
   $('c-total').textContent=fmt(total);
   $('c-per').textContent=n==1?'за одно занятие':`за ${n} занятий · ${fmt(Math.round(total/n))} за урок${n==8?' · экономия '+fmt(per*n-total):''}`;
 };
-['c-dir','c-len','c-pack'].forEach(id=>$(id).addEventListener('change',calc));
+['c-len','c-pack'].forEach(id=>$(id).addEventListener('change',calc));
 const msg=()=>{
   const v=id=>$(id).value.trim();
   let s=`Здравствуйте, Алина! Хочу записаться на пробное занятие по корейскому.\n`;
